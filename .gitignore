@@ -1,0 +1,14 @@
+# IDE and editor directories
+.qwen/
+.idx/
+
+# Build artifacts
+frontend/build/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*

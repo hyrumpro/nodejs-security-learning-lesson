@@ -4,23 +4,26 @@ const morgan = require('morgan');
 const itemsRouter = require('./routes/items');
 const statsRouter = require('./routes/stats');
 const cors = require('cors');
-const { getCookie, notFound } = require('./middleware/errorHandler');
-require("dotenv").config();
+const { notFound } = require('./middleware/errorHandler');
+require('dotenv').config();
 
 const app = express();
-const port = process.env.PORT || 3001;
 
 app.use(cors({ origin: 'http://localhost:3000' }));
-// Basic middleware
 app.use(express.json());
 app.use(morgan('dev'));
 
-// Routes
 app.use('/api/items', itemsRouter);
 app.use('/api/stats', statsRouter);
 
-// Not Found
 app.use('*', notFound);
-getCookie();
 
-app.listen(port, () => console.log('Backend running on http://localhost:' + port));
+app.use((err, req, res, next) => {
+  console.error('Error:', err.message);
+  res.status(err.status || 500).json({
+    message: err.message || 'Internal server error',
+    error: process.env.NODE_ENV === 'development' ? err.stack : undefined
+  });
+});
+
+module.exports = app;
